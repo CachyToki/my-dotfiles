@@ -1,10 +1,21 @@
 # Real hardware only
-{ pkgs, inputs, ... }:
+{ pkgs, inputs, lib, ... }:
 
 let
   system = pkgs.stdenv.hostPlatform.system;
 in {
   imports = [ inputs.claude-desktop.nixosModules.default ];
+
+  # GRUB instead of systemd-boot, so os-prober finds Windows on the other SSD.
+  # Secure Boot stays OFF (unsigned vboxdrv would be rejected otherwise).
+  boot.loader.systemd-boot.enable = lib.mkForce false;
+  boot.loader.grub = {
+    enable = true;
+    efiSupport = true;
+    device = "nodev";
+    useOSProber = true;
+    configurationLimit = 10;
+  };
 
   programs.claude-desktop.enable = true;
   programs.steam.enable = true;
