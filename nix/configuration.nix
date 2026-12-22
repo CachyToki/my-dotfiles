@@ -121,9 +121,10 @@
     description = "CachyToki";
     extraGroups = [ "networkmanager" "wheel" ]; # vboxusers added in desktop.nix
     shell = pkgs.zsh;
+    openssh.authorizedKeys.keys = [ "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIF0hj4QHetZPZOl5ZANY8us1ufzRFI54QozSSRxSXRon hatch" ];
     packages = with pkgs; [
       kdePackages.kate
-    #  thunderbird
+      thunderbird
     ];
   };
 
@@ -141,9 +142,12 @@
      kitty
      fastfetch
      imagemagick
-     vscode
+     mpv
      git
   ];
+
+  # Allow Packages on Flatpak. (No-Snap btw)
+  services.flatpak.enable = true;
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.

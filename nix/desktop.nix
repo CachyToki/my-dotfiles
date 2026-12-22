@@ -34,6 +34,7 @@ in {
   };
 
   environment.systemPackages = [
+    pkgs.vscode
     pkgs.discord
     pkgs.gale
     pkgs.prismlauncher
