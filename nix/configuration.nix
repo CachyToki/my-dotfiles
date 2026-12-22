@@ -5,10 +5,8 @@
 { config, pkgs, inputs, ... }:
 
 {
-  imports =
-    [ # Include the results of the hardware scan.
-      ./hardware-configuration.nix
-    ];
+  # Hardware config is imported per-host in flake.nix
+  # (hardware-vm.nix / hardware-desktop.nix).
 
   # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;
@@ -104,7 +102,7 @@
   users.users."toki" = {
     isNormalUser = true;
     description = "CachyToki";
-    extraGroups = [ "networkmanager" "wheel" "vboxusers" ];
+    extraGroups = [ "networkmanager" "wheel" ]; # vboxusers added in desktop.nix
     shell = pkgs.zsh;
     packages = with pkgs; [
       kdePackages.kate
@@ -146,16 +144,8 @@
   # Tailscale (so Hare can reach this side too)
   services.tailscale.enable = true;
 
-  # VirtualBox host (sora-mc VM lives on the Shared NTFS partition)
-  virtualisation.virtualbox.host.enable = true;
-
-  # Shared NTFS partition with Windows (VM files). nofail so a missing
-  # partition never blocks boot. Label must match the Windows volume name.
-  fileSystems."/mnt/shared" = {
-    device = "/dev/disk/by-label/Shared";
-    fsType = "ntfs3";
-    options = [ "uid=1000" "gid=100" "umask=022" "nofail" ];
-  };
+  # VirtualBox host + Shared NTFS mount live in desktop.nix (real
+  # hardware only), so the #vm test build stays clean.
 
   hardware.bluetooth.enable = true;
   hardware.graphics = {

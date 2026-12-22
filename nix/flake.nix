@@ -32,8 +32,8 @@
       };
     in {
       nixosConfigurations = {
-        vm = mkHost [ ./configuration.nix ];
-        desktop = mkHost [ ./configuration.nix ./desktop.nix ];
+        vm = mkHost [ ./configuration.nix ./hardware-vm.nix ];
+        desktop = mkHost [ ./configuration.nix ./desktop.nix ./hardware-desktop.nix ];
       };
     };
 }
