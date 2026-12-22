@@ -56,6 +56,7 @@
   fonts.packages = with pkgs; [
     noto-fonts-cjk-sans
     noto-fonts-cjk-serif
+    nerd-fonts.jetbrains-mono
   ];
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
@@ -92,10 +93,18 @@
   # Enable touchpad support (enabled default in most desktopManager).
   # services.libinput.enable = true;
 
-  # Install/Configure zsh.
-  programs.zsh.enable = true;
-  programs.zsh = { 
-  # todo
+  # zsh + Oh My Zsh + Powerlevel10k
+  programs.zsh = {
+    enable = true;
+    enableCompletion = true;
+    autosuggestions.enable = true;
+    syntaxHighlighting.enable = true;
+    ohMyZsh = {
+      enable = true;
+      theme = "powerlevel10k/powerlevel10k";
+      customPkgs = [ pkgs.zsh-powerlevel10k ];
+      plugins = [ "git" "sudo" ];
+    };
   };
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
