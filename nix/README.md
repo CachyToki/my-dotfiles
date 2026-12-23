@@ -1,6 +1,6 @@
-# flakes.nix
+# Nix
 
-The flakes of nixpkgs or NixOS.
+This is my setup for NixOS.
 
 Ignore/Delete these if you don't use them.
 
