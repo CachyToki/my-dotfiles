@@ -1,17 +1,16 @@
 # my-dotfiles
 
-This is a setup of my .config and .local directory for Linux or something UNIX-like OSes.
-
-## .config
-
-- `kitty`
-- `fastfetch`
-- `nixpkgs`
+Setup of my NixOS. you can use config and share(copy inside of .local/share) directory for Other Linux or something UNIX-like OSes.
 
 ## Licensing
 
-**WTFPL**, except for the wallpapers in `.local/share/wallpapers/`
-and the images in `.config/fastfetch/imgs/`.
+**WTFPL**, except
+
+- `share/wallpapers/`
+- `share/sounds/`
+- `share/fonts/`
+- `config/fastfetch/imgs/`
+
 Those belong to their respective creators.
 
 ---
