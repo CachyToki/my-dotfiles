@@ -72,5 +72,6 @@ in {
     useGlobalPkgs = true;
     useUserPackages = true;
     users.toki = import ./home.nix;
+    backupFileExtension = "bak";
   };
 }
