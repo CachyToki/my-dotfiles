@@ -15,7 +15,7 @@
   # Use latest kernel.
   boot.kernelPackages = pkgs.linuxPackages_zen;
 
-  networking.hostName = "cachy-B850"; # Define your hostname.
+  networking.hostName = "cachy-NixOS"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 
   # Configure network proxy if necessary
@@ -58,6 +58,7 @@
     noto-fonts-cjk-serif
     noto-fonts-color-emoji
     nerd-fonts.jetbrains-mono
+    mplus-outline-fonts.githubRelease
   ];
   fonts.fontconfig.defaultFonts = {
     sansSerif = [ "Noto Sans" "Noto Sans CJK JP" ];

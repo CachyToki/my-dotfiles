@@ -22,6 +22,8 @@ in {
   boot.kernelModules = [ "v4l2loopback" ];
   security.polkit.enable = true;
 
+  networking.hostName = lib.mkForce "cachy-B850";
+
   programs.claude-desktop.enable = true;
   programs.steam.enable = true;
 
@@ -58,8 +60,17 @@ in {
     pkgs.gale
     pkgs.protonplus
     pkgs.prismlauncher
+    pkgs.mangohud
+    pkgs.goverlay
     inputs.metrolist.packages.${system}.default
     inputs.helium.packages.${system}.default
     inputs.spotifast.packages.${system}.default
   ];
+
+  # Home Manager: declarative home directory, built with the system.
+  home-manager = {
+    useGlobalPkgs = true;
+    useUserPackages = true;
+    users.toki = import ./home.nix;
+  };
 }

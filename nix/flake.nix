@@ -26,6 +26,10 @@
       url = "github:MetrolistGroup/Metrolist";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    home-manager = {
+      url = "github:nix-community/home-manager/release-26.11";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = { nixpkgs, ... }@inputs:
@@ -37,7 +41,7 @@
     in {
       nixosConfigurations = {
         vm = mkHost [ ./configuration.nix ./hardware-vm.nix ];
-        desktop = mkHost [ ./configuration.nix ./desktop.nix ./hardware-desktop.nix ];
+        desktop = mkHost [ ./configuration.nix ./desktop.nix ./hardware-desktop.nix inputs.home-manager.nixosModules.home-manager ];
       };
     };
 }
