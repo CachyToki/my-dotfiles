@@ -13,9 +13,9 @@
   boot.loader.efi.canTouchEfiVariables = true;
 
   # Use latest kernel.
-  boot.kernelPackages = pkgs.linuxPackages_latest;
+  boot.kernelPackages = pkgs.linuxPackages_zen;
 
-  networking.hostName = "cachy-NixOS"; # Define your hostname.
+  networking.hostName = "cachy-B850"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 
   # Configure network proxy if necessary
@@ -52,7 +52,6 @@
       inputs.sweet-ime.packages.${pkgs.stdenv.hostPlatform.system}.default
     ];
   };
-
   fonts.packages = with pkgs; [
     noto-fonts
     noto-fonts-cjk-sans
@@ -121,15 +120,22 @@
     description = "CachyToki";
     extraGroups = [ "networkmanager" "wheel" ]; # vboxusers added in desktop.nix
     shell = pkgs.zsh;
-    openssh.authorizedKeys.keys = [ "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIF0hj4QHetZPZOl5ZANY8us1ufzRFI54QozSSRxSXRon hatch" ];
+    openssh.authorizedKeys.keys = [
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIF0hj4QHetZPZOl5ZANY8us1ufzRFI54QozSSRxSXRon hatch"
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJ3w9oXaqI557n6zsr0i7kZDzyF54s/kklD/tESwoIch u0_a373@localhost"
+    ];
     packages = with pkgs; [
       kdePackages.kate
       thunderbird
     ];
   };
 
-  # Install firefox. (nope, i use LibreWolf. Fuck Firefox. - CachyToki)
-  # programs.firefox.enable = true;
+  # Install firefox. (Fuck Firefox. I use LibreWolf btw.)
+  programs.firefox = {
+    enable = true;
+    package = pkgs.librewolf;
+    nativeMessagingHosts.packages = [ pkgs.kdePackages.plasma-browser-integration ];
+  };
 
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
@@ -138,12 +144,15 @@
   # You can use https://search.nixos.org/ to find more packages (and options).
   environment.systemPackages = with pkgs; [
      vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
-     librewolf
      kitty
      fastfetch
+     fetch
      imagemagick
+     android-tools
      mpv
      git
+     github-cli
+     localsend
   ];
 
   # Allow Packages on Flatpak. (No-Snap btw)
@@ -162,7 +171,7 @@
   # Enable the OpenSSH daemon.
   services.openssh.enable = true;
 
-  # Tailscale (so Hare can reach this side too)
+  # Tailscale (so Muse can reach this side too)
   services.tailscale.enable = true;
 
   # VirtualBox host + Shared NTFS mount live in desktop.nix (real
@@ -175,8 +184,8 @@
   };
 
   # Open ports in the firewall.
-  # networking.firewall.allowedTCPPorts = [ ... ];
-  # networking.firewall.allowedUDPPorts = [ ... ];
+  networking.firewall.allowedTCPPorts = [ 53317 ];
+  networking.firewall.allowedUDPPorts = [ 53317 ];
   # Or disable the firewall altogether.
   # networking.firewall.enable = false;
 

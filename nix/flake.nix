@@ -22,6 +22,10 @@
       url = "github:briossant/claude-desktop-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    metrolist = {
+      url = "github:MetrolistGroup/Metrolist";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = { nixpkgs, ... }@inputs:

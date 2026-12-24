@@ -1,5 +1,5 @@
 # Real hardware only
-{ pkgs, inputs, lib, ... }:
+{ config, pkgs, inputs, lib, ... }:
 
 let
   system = pkgs.stdenv.hostPlatform.system;
@@ -16,14 +16,33 @@ in {
     useOSProber = true;
     configurationLimit = 10;
   };
+  boot.extraModulePackages = with config.boot.kernelPackages; [
+    v4l2loopback
+  ];
+  boot.kernelModules = [ "v4l2loopback" ];
+  security.polkit.enable = true;
 
   programs.claude-desktop.enable = true;
   programs.steam.enable = true;
-  programs.obs-studio.enable = true;
+
+  # OBS Studio with plugins and virtual camera support
+  programs.obs-studio = {
+    enable = true;
+    
+    plugins = with pkgs.obs-studio-plugins; [
+      wlrobs
+      obs-backgroundremoval
+      obs-pipewire-audio-capture
+      obs-vaapi
+      obs-vkcapture
+      obs-gstreamer
+    ];
+    enableVirtualCamera = true;
+  };
 
   # VirtualBox host (sora-mc VM lives on the Shared NTFS partition)
   virtualisation.virtualbox.host.enable = true;
-  users.users."toki".extraGroups = [ "vboxusers" ];
+  users.users."toki".extraGroups = [ "vboxusers" "video" ];
 
   # Shared NTFS partition with Windows (VM files). nofail so a missing
   # partition never blocks boot. Label must match the Windows volume name.
@@ -37,7 +56,9 @@ in {
     pkgs.vscode
     pkgs.discord
     pkgs.gale
+    pkgs.protonplus
     pkgs.prismlauncher
+    inputs.metrolist.packages.${system}.default
     inputs.helium.packages.${system}.default
     inputs.spotifast.packages.${system}.default
   ];

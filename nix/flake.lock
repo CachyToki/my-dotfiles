@@ -60,6 +60,26 @@
         "type": "github"
       }
     },
+    "metrolist": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797988299,
+        "narHash": "sha256-7dBceYGalceAXZzJ7omygV3NsI4OF67SnM1rQPjJWgs=",
+        "owner": "MetrolistGroup",
+        "repo": "Metrolist",
+        "rev": "59287faa50cf8d25844429c0559efb43943087af",
+        "type": "github"
+      },
+      "original": {
+        "owner": "MetrolistGroup",
+        "repo": "Metrolist",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1797808816,
@@ -80,6 +100,7 @@
       "inputs": {
         "claude-desktop": "claude-desktop",
         "helium": "helium",
+        "metrolist": "metrolist",
         "nixpkgs": "nixpkgs",
         "spotifast": "spotifast",
         "sweet-ime": "sweet-ime"
